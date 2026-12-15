@@ -19,7 +19,6 @@
         <div class="col-md-8">
 
             <form action="{{ route('project') }}" method="GET">
-
                 <div class="input-group input-group-lg shadow-sm">
 
                     <input
@@ -42,7 +41,6 @@
                     @endif
 
                 </div>
-
             </form>
 
         </div>
@@ -57,6 +55,7 @@
                     "{{ request('search') }}"
                 </span>
             </h5>
+
             <p class="text-muted">
                 Ditemukan {{ $lapangans->count() }} data lapangan.
             </p>
@@ -76,26 +75,48 @@
 
                 <div class="card border-0 shadow-sm h-100">
 
-                    @if($item->gambar)
+                    {{-- MENENTUKAN GAMBAR --}}
+                    @php
+                        $jenis = strtolower($item->jenis ?? '');
 
-                        <img
-                            src="{{ asset('storage/'.$item->gambar) }}"
-                            class="card-img-top"
-                            style="height:220px; object-fit:cover;"
-                            alt="{{ $item->nama_lapangan }}"
-                        >
+                        $daftarGambar = [
+                            'futsal' => 'lapangan futsal.jpeg',
+                            'basket' => 'lapangan basket.jpeg',
+                            'badminton' => 'lapangan badminton.jpeg',
+                            'bulu tangkis' => 'lapangan badminton.jpeg',
+                            'sepak bola' => 'lapangan sepak bola.jpeg',
+                            'sepakbola' => 'lapangan sepak bola.jpeg',
+                            'tenis' => 'lapangan tenis.jpg.jpeg',
+                            'voli' => 'lapangan voli.jpeg',
+                            'volleyball' => 'lapangan voli.jpeg',
+                        ];
 
-                    @else
+                        $namaGambar = $daftarGambar[$jenis]
+                            ?? 'lapangan sepak bola.jpeg';
 
-                        <div class="bg-light d-flex align-items-center justify-content-center"
-                             style="height:220px;">
-                            <span class="text-muted">
-                                Tidak ada gambar
-                            </span>
-                        </div>
+                        $alamatGambar = asset('gambar lapangan/' . $namaGambar);
 
-                    @endif
+                        // Jika gambar berasal dari upload Admin
+                        if (!empty($item->gambar)) {
 
+                            if (\Illuminate\Support\Facades\Storage::disk('public')->exists($item->gambar)) {
+                                $alamatGambar = asset('storage/' . $item->gambar);
+
+                            } elseif (file_exists(public_path($item->gambar))) {
+                                $alamatGambar = asset($item->gambar);
+                            }
+                        }
+                    @endphp
+
+                    {{-- GAMBAR LAPANGAN --}}
+                    <img
+                        src="{{ $alamatGambar }}"
+                        class="card-img-top"
+                        style="height:220px; object-fit:cover;"
+                        alt="{{ $item->nama_lapangan }}"
+                    >
+
+                    {{-- INFORMASI LAPANGAN --}}
                     <div class="card-body">
 
                         <h5 class="fw-bold">
@@ -116,9 +137,13 @@
                             <strong>Kondisi:</strong>
 
                             @if($item->kondisi == 'Baik')
-                                <span class="badge bg-success">Baik</span>
+                                <span class="badge bg-success">
+                                    Baik
+                                </span>
                             @elseif($item->kondisi == 'Rusak')
-                                <span class="badge bg-danger">Rusak</span>
+                                <span class="badge bg-danger">
+                                    Rusak
+                                </span>
                             @else
                                 <span class="badge bg-warning text-dark">
                                     {{ $item->kondisi }}

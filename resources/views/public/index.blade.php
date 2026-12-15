@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'Home - Sport Field')
@@ -35,26 +36,73 @@
 
         @forelse ($lapangans as $item)
 
+            @php
+                $jenis = strtolower(trim($item->jenis ?? ''));
+
+                $daftarGambar = [
+                    'futsal' => 'lapangan futsal.jpeg',
+                    'basket' => 'lapangan basket.jpeg',
+                    'badminton' => 'lapangan badminton.jpeg',
+                    'bulu tangkis' => 'lapangan badminton.jpeg',
+                    'sepak bola' => 'lapangan sepak bola.jpeg',
+                    'sepakbola' => 'lapangan sepak bola.jpeg',
+                    'tenis' => 'lapangan tenis.jpg.jpeg',
+                    'voli' => 'lapangan voli.jpeg',
+                    'volleyball' => 'lapangan voli.jpeg',
+                ];
+
+                $namaGambar = $daftarGambar[$jenis]
+                    ?? 'lapangan sepak bola.jpeg';
+
+                $alamatGambar = asset('gambar lapangan/' . $namaGambar);
+            @endphp
+
             <div class="col-md-4">
+
                 <div class="card shadow-sm h-100 border-0">
 
-                    @if ($item->gambar)
-                        <img
-                            src="{{ asset('storage/'.$item->gambar) }}"
-                            class="card-img-top"
-                            style="height:220px; object-fit:cover;"
-                            alt="{{ $item->nama_lapangan }}"
-                        >
-                    @else
-                        <div class="bg-light d-flex align-items-center justify-content-center"
-                             style="height:220px;">
-                            <span class="text-muted">
-                                Tidak ada gambar
-                            </span>
-                        </div>
-                    @endif
+                    <img
+                        src="{{ $alamatGambar }}"
+                        class="card-img-top"
+                        style="height:220px; object-fit:cover;"
+                        alt="{{ $item->nama_lapangan }}"
+                    >
+
+                    <div class="card-body">
+
+                        <h5 class="fw-bold">
+                            {{ $item->nama_lapangan }}
+                        </h5>
+
+                        <p class="mb-2">
+                            <strong>Jenis:</strong>
+                            {{ $item->jenis }}
+                        </p>
+
+                        <p class="mb-2">
+                            <strong>Lokasi:</strong>
+                            {{ $item->lokasi }}
+                        </p>
+
+                        <p class="mb-0">
+                            <strong>Kondisi:</strong>
+
+                            @if($item->kondisi == 'Baik')
+                                <span class="badge bg-success">Baik</span>
+                            @elseif($item->kondisi == 'Rusak')
+                                <span class="badge bg-danger">Rusak</span>
+                            @else
+                                <span class="badge bg-warning text-dark">
+                                    {{ $item->kondisi }}
+                                </span>
+                            @endif
+
+                        </p>
+
+                    </div>
 
                 </div>
+
             </div>
 
         @empty
@@ -68,6 +116,7 @@
         @endforelse
 
     </div>
+
 </div>
 
 @endsection
