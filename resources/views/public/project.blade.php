@@ -71,42 +71,43 @@
 
         @forelse($lapangans as $item)
 
+            @php
+                $jenis = strtolower(trim($item->jenis ?? ''));
+
+                if (str_contains($jenis, 'futsal')) {
+                    $namaGambar = 'lapangan futsal.jpeg';
+
+                } elseif (str_contains($jenis, 'basket')) {
+                    $namaGambar = 'lapangan basket.jpeg';
+
+                } elseif (
+                    str_contains($jenis, 'badminton') ||
+                    str_contains($jenis, 'bulu tangkis')
+                ) {
+                    $namaGambar = 'lapangan badminton.jpeg';
+
+                } elseif (str_contains($jenis, 'sepak')) {
+                    $namaGambar = 'lapangan sepak bola.jpeg';
+
+                } elseif (str_contains($jenis, 'tenis')) {
+                    $namaGambar = 'lapangan tenis.jpg.jpeg';
+
+                } elseif (
+                    str_contains($jenis, 'voli') ||
+                    str_contains($jenis, 'volley')
+                ) {
+                    $namaGambar = 'lapangan voli.jpeg';
+
+                } else {
+                    $namaGambar = 'lapangan sepak bola.jpeg';
+                }
+
+                $alamatGambar = asset('gambar lapangan/' . $namaGambar);
+            @endphp
+
             <div class="col-md-4">
 
                 <div class="card border-0 shadow-sm h-100">
-
-                    {{-- MENENTUKAN GAMBAR --}}
-                    @php
-                        $jenis = strtolower($item->jenis ?? '');
-
-                        $daftarGambar = [
-                            'futsal' => 'lapangan futsal.jpeg',
-                            'basket' => 'lapangan basket.jpeg',
-                            'badminton' => 'lapangan badminton.jpeg',
-                            'bulu tangkis' => 'lapangan badminton.jpeg',
-                            'sepak bola' => 'lapangan sepak bola.jpeg',
-                            'sepakbola' => 'lapangan sepak bola.jpeg',
-                            'tenis' => 'lapangan tenis.jpg.jpeg',
-                            'voli' => 'lapangan voli.jpeg',
-                            'volleyball' => 'lapangan voli.jpeg',
-                        ];
-
-                        $namaGambar = $daftarGambar[$jenis]
-                            ?? 'lapangan sepak bola.jpeg';
-
-                        $alamatGambar = asset('gambar lapangan/' . $namaGambar);
-
-                        // Jika gambar berasal dari upload Admin
-                        if (!empty($item->gambar)) {
-
-                            if (\Illuminate\Support\Facades\Storage::disk('public')->exists($item->gambar)) {
-                                $alamatGambar = asset('storage/' . $item->gambar);
-
-                            } elseif (file_exists(public_path($item->gambar))) {
-                                $alamatGambar = asset($item->gambar);
-                            }
-                        }
-                    @endphp
 
                     {{-- GAMBAR LAPANGAN --}}
                     <img
